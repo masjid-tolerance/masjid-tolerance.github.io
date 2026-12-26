@@ -1,6 +1,6 @@
 // مسجد التسامح: يفتح التطبيق بلا إنترنت، ويقدّم الخطب المحفوظة من الهاتف
-const V='minbar-20261226103731',AUD='minbar-audio';
-const FILES=['./','index.html','khutab.js','manifest.json','fonts/khalid.woff2','fonts/naskh.woff2','fonts/poppins400.woff2','fonts/poppins600.woff2','fonts/poppins700.woff2','img/entete-3.png','img/name.png','img/logo-color.png','img/icone-192.png'];
+const V='minbar-20261226104721',AUD='minbar-audio';
+const FILES=['./','index.html','khutab.js','manifest.json','fonts/khalid.woff2','fonts/naskh.woff2','fonts/poppins400.woff2','fonts/poppins600.woff2','fonts/poppins700.woff2','img/entete-4.png','img/name.png','img/logo-color.png','img/icone-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('minbar-')&&x!==V&&x!==AUD).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 async function part(req,res){const r=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');if(!r)return res;const b=await res.blob(),n=b.size;let a=r[1]===''?n-(+r[2]):+r[1],z=r[1]!==''&&r[2]!==''?Math.min(+r[2],n-1):n-1;
