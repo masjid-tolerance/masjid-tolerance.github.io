@@ -167,9 +167,9 @@ function go(){const p=au.play();if(p)p.catch(e=>{if(e&&e.name!=='AbortError')say
 /* the next khutba of the same theme: first the ones not listened to; without internet, only the ones kept in the phone */
 const dl={};let auto=ls.g('mb_auto',true),run=0;
 function next(k){if(!k)return null;const L=K.filter(x=>x===k||x.cat===k.cat&&(k.hold||!x.hold)&&x.ar!==k.ar&&(navigator.onLine!==false||saved[x.id]===1)),R=L.slice(L.indexOf(k)+1);return R.find(x=>!heard[x.id])||R[0]||null}
-function goNext(byHand){const c=cur||shown(),n=next(c);if(!n)return false;run=byHand?0:run+1;if(!cur)past.push(c);load(n);go();render();say(T('الآن: ','Maintenant : ')+name(n));return true}
+function goNext(byHand){const c=cur||shown(),n=next(c);if(!n)return false;run=byHand?0:run+1;if(!cur)past.push(c);load(n);go();render();return true}
 /* back to the khutba heard before this one; when there is none, to the beginning of this one */
-function goPrev(){let p=null;while(past.length&&!p){p=past.pop();if(p===cur)p=null}run=0;if(!p){const k=cur||shown();if(!k)return;if(cur===k&&au.src&&au.readyState>0){au.currentTime=0;resume=0}else{pos[k.id]=0;resume=0;ls.s('mb_pos',pos)}tick();return}load(p,true);go();render();say(T('الآن: ','Maintenant : ')+name(p))}
+function goPrev(){let p=null;while(past.length&&!p){p=past.pop();if(p===cur)p=null}run=0;if(!p){const k=cur||shown();if(!k)return;if(cur===k&&au.src&&au.readyState>0){au.currentTime=0;resume=0}else{pos[k.id]=0;resume=0;ls.s('mb_pos',pos)}tick();return}load(p,true);go();render()}
 /* after three in a row with nobody touching the phone, it stops: the listener may be asleep, and data costs money */
 function ended(){if(!auto)return;if(run>=2){const n=next(cur);run=0;if(!n)return;load(n);render();say(T('توقف التشغيل بعد ثلاث خطب. اضغط زر الاستماع لتكمل.','Arrêt après trois sermons. Touchez lecture pour continuer.'));return}goNext()}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{run=0}));
