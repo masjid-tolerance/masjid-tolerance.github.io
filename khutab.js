@@ -93,7 +93,7 @@ window.KHUTAB=[
  {id:"walidan",num:"",date:"",ar:"الوالدان ليسا كالأقران",fr:"Tes parents ne sont pas tes égaux",wo:"Waajur du moroom",audio:"audio/walidan.mp3",art:"img/walidan.jpg",sec:662,cat:"usra"},
  {id:"tafarruq",num:"",date:"",ar:"التفرق في الدين يورث الفتنة",fr:"La division dans la religion engendre la discorde",wo:"Teqalikoo ci diine day jur fitna",audio:"audio/tafarruq.mp3",art:"img/tafarruq.jpg",sec:527,cat:"iman"},
  {id:"adabmasjid",num:"",date:"",ar:"آداب المساجد",fr:"Les bonnes manières à la mosquée",wo:"Téggini jàkka yi",audio:"audio/adabmasjid.mp3",art:"img/adabmasjid.jpg",sec:624,cat:"iman"},
- {id:"reer",num:"",date:"",ar:"الضلال لا خير فيه",fr:"S'égarer n'a rien de bon",wo:"Réer baaxul",audio:"audio/reer.mp3",art:"img/reer.jpg",sec:563,cat:"iman",hold:1},
+ {id:"reer",num:"",date:"",ar:"خطورة الجهل",fr:"Le danger de l'ignorance",wo:"Réer baaxul",audio:"audio/reer.mp3",art:"img/reer.jpg",sec:563,cat:"iman"},
  {id:"touba1",num:"",date:"",ar:"سرين طوبى في مواجهة المستعمرين",fr:"Serigne Touba face aux colons",wo:"",audio:"audio/touba1.mp3",art:"img/touba1.jpg",sec:721,cat:"sira"},
  {id:"touba2",num:"",date:"",ar:"سرين طوبى: المقاومة الدبلوماسية",fr:"Serigne Touba : la résistance diplomatique",wo:"Sëriñ Tuubaa, résistance diplomatique",audio:"audio/touba2.mp3",art:"img/touba2.jpg",sec:541,cat:"sira"},
  {id:"njabar",num:"",date:"",ar:"السحر",fr:"La sorcellerie",wo:"Njabar baaxul",audio:"audio/njabar.mp3",art:"img/njabar.jpg",sec:778,cat:"iman"},
@@ -109,5 +109,5 @@ window.KHUTAB=[
  {id:"khiyana",num:"",date:"",ar:"الخيانة لا تنفع أحدا",fr:"La trahison ne profite à personne",wo:"Wor jigul kenn",audio:"audio/khiyana.mp3",art:"img/khiyana.jpg",sec:773,cat:"akhlaq"},
  {id:"tarbiya",num:"",date:"",ar:"أحسنوا تربية أسركم",fr:"Éduquez bien vos familles",wo:"Yar leen njaboot gi",audio:"audio/tarbiya.mp3",art:"img/tarbiya.jpg",sec:697,cat:"usra"},
  {id:"rahma",num:"",date:"",ar:"الرحمة",fr:"La miséricorde",wo:"Yërmaande",audio:"audio/rahma.mp3",art:"img/rahma.jpg",sec:631,cat:"akhlaq"},
- {id:"yoonbew",num:"",date:"",ar:"طريق الغرور لا يوصل إلى البيت",fr:"Le chemin de l'orgueil ne mène pas à la maison",wo:"Yoonu Bew jëmul kër",audio:"audio/yoonbew.mp3",art:"img/yoonbew.jpg",sec:764,cat:"akhlaq",hold:1}
+ {id:"yoonbew",num:"",date:"",ar:"آفة الطغيان",fr:"Le fléau de la démesure",wo:"Yoonu Bew jëmul kër",audio:"audio/yoonbew.mp3",art:"img/yoonbew.jpg",sec:764,cat:"akhlaq"}
 ];
