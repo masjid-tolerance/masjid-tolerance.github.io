@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسجد التسامح</title>
-<meta name="description" content="خطب الجمعة الصوتية بالولوفية للإمام مرتضى انجاي — مسجد التسامح بامبور">
+<title>Mosquée La Tolérance</title>
+<meta name="description" content="Les sermons du vendredi en wolof de l'imam Mourtalla Ndiaye, à la Mosquée La Tolérance de Mbour. خطب الجمعة بالولوفية، مسجد التسامح بامبور">
 <meta name="theme-color" content="#0E6676">
-<meta property="og:type" content="website"><meta property="og:url" content="https://masjid-tolerance.github.io/"><meta property="og:site_name" content="Mosquée La Tolérance"><meta property="og:title" content="مسجد التسامح: خطب الجمعة بالولوفية"><meta property="og:description" content="استمع إلى خطب الإمام مرتضى انجاي، وحمّلها، وأرسلها. Sermons du vendredi en wolof."><meta property="og:image" content="https://masjid-tolerance.github.io/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="img/icone4-192.png"><link rel="apple-touch-icon" href="img/icone4-180.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://masjid-tolerance.github.io/"><meta property="og:site_name" content="Mosquée La Tolérance"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Mosquée La Tolérance : sermons du vendredi en wolof"><meta property="og:description" content="Écoutez, téléchargez et partagez les sermons de l'imam Mourtalla Ndiaye. خطب الجمعة بالولوفية"><meta property="og:image" content="https://masjid-tolerance.github.io/img/partage-fr.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="La Tolérance"><link rel="manifest" href="manifest.json"><link rel="icon" href="img/icone5-192.png"><link rel="apple-touch-icon" href="img/icone5-180.png">
 <style>
 @font-face{font-family:KH;src:url(fonts/khalid.woff2);font-display:swap}
 @font-face{font-family:NK;src:url(fonts/naskh.woff2);font-display:swap}
@@ -107,6 +107,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 @media (prefers-color-scheme:dark){.nx b{color:var(--teal)}}
 .lw{position:relative}.lw .li .t{margin-inline-end:38px}.dn{position:absolute;inset-inline-end:47px;top:0;bottom:0;width:44px;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--teal)}.dn i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--teal) 38%,var(--line));background:var(--surface)}.dn svg{width:17px;height:17px}.dn.ok{color:var(--ok)}.dn.ok i{background:var(--okSoft);border-color:transparent}
 .dn.go i{border:0;background:radial-gradient(circle,var(--surface) 0 13.5px,transparent 14.3px),conic-gradient(var(--gold) var(--d,0deg),var(--line) 0)}.li .t>.mt{flex-wrap:wrap;gap:0 7px!important}.li{gap:9px!important}
+.dy1{white-space:nowrap}
+@media(max-width:350px){[lang=fr] .tl span{font-size:11px;letter-spacing:-.2px}[lang=fr] .bt{line-height:1.15}[lang=fr] #hS{display:block;font-size:10.5px}[lang=fr] #hT{font-size:12.6px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -120,10 +122,10 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 (()=>{
 const $=i=>document.getElementById(i),K=(window.KHUTAB||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 const ls={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let F=ls.g('mb_lang','ar')==='fr';const T=(a,f)=>F?f:a;
+let F=ls.g('mb_lang','fr')==='fr';const T=(a,f)=>F?f:a;
 const MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],MF=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const day=d=>{const[y,m,x]=d.split('-').map(Number);return `<span class="n">${x}</span> ${(F?MF:MA)[m-1]} <span class="n">${y}</span>`};
+const day=d=>{const[y,m,x]=d.split('-').map(Number);return `<span class="dy1"><span class="n">${x}</span> ${(F?MF:MA)[m-1]} <span class="n">${y}</span></span>`};
 const mm=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 const dur=s=>`<span class="n">${Math.round(s/60)}</span> ${T('دقيقة','min')}`;
 const sv=(p,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${x}>${p}</svg>`;
@@ -230,7 +232,7 @@ async function send(k){if(busy.f)return;const fn=`khutba-${k.num||k.id}.mp3`;let
   let f=null;try{f=new File([b],fn,{type:'audio/mpeg'})}catch(e){}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name(k)})}catch(e){if(e&&e.name==='NotAllowedError'){lab(k,'f',T('جاهزة: اضغط للإرسال','Prêt : touchez pour envoyer'));}}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(T('نُزّل الملف. أرسله من واتساب.','Fichier téléchargé : envoyez-le par WhatsApp.'))}
-async function link(k){const u=location.href.split('#')[0]+'#'+k.id,x=`🎙️ ${KD(k)}: ${name(k)}`;if(navigator.share){try{await navigator.share({title:name(k),text:x,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(x+'\n'+u),'_blank','noopener')}
+async function link(k){const u=location.href.split('#')[0]+'#'+k.id,x=`🎙️ ${KD(k)}${T(':',' :')} ${name(k)}`;if(navigator.share){try{await navigator.share({title:name(k),text:x,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(x+'\n'+u),'_blank','noopener')}
 async function scan(){try{const c=await caches.open('minbar-audio');for(const k of K)if(await c.match(abs(k)))saved[k.id]=1;render()}catch(e){}}
 /* ---- frame ---- */
 const NAV=()=>[['home',I.home,T('الرئيسية','Accueil')],['list',I.mic,T('الخطب','Sermons')],['saved',I.sav,T('المحمّلة','Téléchargés')],['about',I.mos,T('المسجد','Mosquée')]];
