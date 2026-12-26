@@ -4,7 +4,7 @@ window.KHUTAB=[
  {id:"k161",num:161,date:"2026-12-04",ar:"تعسير الزواج، والإسراف في المناسبات",fr:"Mariage rendu difficile et gaspillage dans les cérémonies",wo:"Yàq gi ci xew yi",sAr:"عادات تهلكنا",sFr:"Ces habitudes qui nous détruisent",audio:"audio/k161.mp3",art:"img/k161.jpg",sec:1086,cat:"usra"},
  {id:"adha2025",num:"",date:"2025-05-30",ar:"أحكام عيد الأضحى (2025)",fr:"Les règles de la Tabaski (2025)",wo:"Àttey Tabaski",audio:"audio/adha2025.mp3",art:"img/adha2025.jpg",sec:625,cat:"season",hold:1},
  {id:"noel",num:"",date:"2024-12-27",ar:"المسلم لا يحتفل بعيد الميلاد",fr:"Un musulman ne fête pas Noël",wo:"Ab jullit du fête Noël",audio:"audio/noel.mp3",art:"img/noel.jpg",sec:546,cat:"season",hold:1},
- {id:"jumua",num:"",date:"2024-10-11",ar:"الجمعة وخصائصها",fr:"Le vendredi et ses mérites",wo:"Aljuma ak ay jagleem",audio:"audio/jumua.mp3",art:"img/jumua.jpg",sec:687,cat:"season"},
+ {id:"jumua",num:"",date:"2024-10-11",ar:"الجمعة وخصائصها",fr:"Le vendredi et ses mérites",wo:"Aljuma ak ay jagleem",audio:"audio/jumua.mp3",art:"img/jumua.jpg",sec:687,cat:"iman"},
  {id:"wasaya",num:"",date:"2024-09-20",ar:"أربع وصايا للنجاة",fr:"Quatre conseils pour être sauvé",wo:"4 ndénkaane yuy taxa mucc",audio:"audio/wasaya.mp3",art:"img/wasaya.jpg",sec:529,cat:"iman"},
  {id:"kibr",num:"",date:"2024-07-19",ar:"المسلم لا يتكبر ولا يحتقر أحدا",fr:"Un musulman n'est ni orgueilleux ni méprisant",wo:"Ab jullit du réy, du xeebaate",audio:"audio/kibr.mp3",art:"img/kibr.jpg",sec:421,cat:"akhlaq"},
  {id:"adha2024",num:"",date:"2024-05-31",ar:"أحكام عيد الأضحى (2024)",fr:"Les règles de la Tabaski (2024)",wo:"Àttey Tabaski",audio:"audio/adha2024.mp3",art:"img/adha2024.jpg",sec:553,cat:"season",hold:1},

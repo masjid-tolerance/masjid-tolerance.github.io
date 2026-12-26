@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مسجد التسامح</title>
-<meta name="claude:search" content="تطبيق للاستماع إلى خطب الجمعة الصوتية بالولوفية، بالعربية والفرنسية. فيه مشغّل كبير يكمل من حيث توقف المستمع، وقائمة خطب مع بحث وسلاسل، وحفظ للاستماع بلا إنترنت، وإرسال الصوت أو الرابط. تصميم فيروزي وذهبي مع شريط سفلي.">
 <meta name="description" content="خطب الجمعة الصوتية بالولوفية للإمام مرتضى انجاي — مسجد التسامح بامبور">
 <meta name="theme-color" content="#0E6676">
 <meta property="og:type" content="website"><meta property="og:url" content="https://masjid-tolerance.github.io/"><meta property="og:site_name" content="Mosquée La Tolérance"><meta property="og:title" content="مسجد التسامح: خطب الجمعة بالولوفية"><meta property="og:description" content="استمع إلى خطب الإمام مرتضى انجاي، واحفظها، وأرسلها. Sermons du vendredi en wolof."><meta property="og:image" content="https://masjid-tolerance.github.io/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -16,11 +15,11 @@
 :root{--bg:#F3F7F7;--surface:#fff;--line:#D4E5E8;--ink:#15292D;--muted:#5D767B;--teal:#11788A;--teal2:#0E6676;--tealSoft:#E0F0F2;--gold:#C9A04E;--goldL:#F3D88E;--goldInk:#8A6A1F;--goldSoft:#FBF4E2;--ok:#23804F;--okSoft:#E2F3E9;--band1:#1A97A8;--band2:#0E6676;--sh:0 8px 24px rgba(14,60,70,.08),0 1px 2px rgba(14,60,70,.05);--fa:NK,Poppins,"Noto Naskh Arabic",serif;--fh:KH,NK,sans-serif;--fn:Poppins,NK,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#0D1A1C;--surface:#132427;--line:#264247;--ink:#E5EFF0;--muted:#93ACB0;--teal:#45B8C8;--teal2:#2C97A7;--tealSoft:#163A40;--gold:#D9B666;--goldInk:#E2C47E;--goldSoft:#2C2616;--ok:#5DC18C;--okSoft:#14301F;--band1:#147F8E;--band2:#0B4F5B;--sh:0 4px 14px rgba(0,0,0,.25);color-scheme:dark}}
 html[lang=fr]{--fa:Poppins,system-ui,sans-serif;--fh:var(--fa);--fn:var(--fa)}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default;-webkit-text-size-adjust:100%}input[type=search]{-webkit-user-select:text;user-select:text;cursor:text}img{-webkit-user-drag:none}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fa);overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 html[lang=fr] body{font-size:15.5px}body.pl{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--teal);opacity:.05;-webkit-mask:var(--pt) 0 0/68px 68px;mask:var(--pt) 0 0/68px 68px;--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 9l7 16 16 7-16 7-7 16-7-16-16-7 16-7z' fill='none' stroke='black' stroke-width='1.3'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='64' cy='64' r='2'/%3E%3C/svg%3E")}
-button,input,a{font:inherit;color:inherit}button{cursor:pointer}svg{display:block}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,input,a{font:inherit;color:inherit}button{cursor:pointer}svg{display:block}:focus{outline:0}html.kb :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .n{font-family:var(--fn);unicode-bidi:isolate}
 .w{max-width:720px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .hd{position:sticky;top:0;z-index:20;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 12px;background:radial-gradient(circle at 8% 0%,rgba(255,255,255,.12) 0 90px,transparent 91px),linear-gradient(135deg,var(--band1),var(--band2));border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--teal2),var(--teal) 55%,var(--gold)) 1}
@@ -65,7 +64,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .tl .m{background:var(--teal);border-color:var(--teal);color:#fff}.tl .m i{background:rgba(255,255,255,.2);color:#fff}.tl .on i{background:var(--okSoft);color:var(--ok)}.tl .on{color:var(--ok)}
 @media (prefers-color-scheme:dark){.tl .m,.tl .m i{color:#06262b}}
 /* list */
-.srch{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 13px;height:48px;margin-bottom:9px}.srch svg{width:19px;height:19px;color:var(--gold);flex:none}.srch input{flex:1;border:0;outline:0;background:none;font-size:16px}
+.srch{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 13px;height:48px;margin-bottom:9px}.srch svg{width:19px;height:19px;color:var(--gold);flex:none}.srch input{flex:1;height:100%;border:0;outline:0;background:none;font-size:16px}
 .li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 7px rgba(14,60,70,.05);padding:9px 12px;margin-bottom:8px;width:100%;text-align:start}
 .li.cur{border-color:var(--teal);background:color-mix(in srgb,var(--tealSoft) 55%,var(--surface))}
 .rg{position:relative;flex:none;width:54px;height:54px;display:grid;place-items:center;font:600 14px Poppins,system-ui,sans-serif;color:var(--teal)}.rg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -161,7 +160,7 @@ function card(){const k=cur||shown();view=k;if(!k)return `<p class="no">${T('س�
   <div class="bar"><span id="c0"></span><input type="range" id="sk" min="0" max="1000" value="0" aria-label="${T('موضع الاستماع','Position de lecture')}"><span id="c1"></span></div>
   <div class="ctl"><button class="cb" data-j="-15" aria-label="${T('رجوع 15 ثانية','Reculer de 15 s')}">−15</button><button class="cb go" id="go" data-p="${k.id}"></button><button class="cb" data-j="15" aria-label="${T('تقديم 15 ثانية','Avancer de 15 s')}">+15</button></div></section>`}
 function tiles(){const k=view;if(!k)return'';const s=saved[k.id];return `<div class="tl" id="tl"><button data-s="${k.id}" class="${s===1?'on':'m'}"><i>${s===1?I.ok:I.dl}</i><span>${s===1?T('محفوظة','Enregistré'):T('احفظها','Enregistrer')}</span></button><button data-f="${k.id}"><i>${I.send}</i><span>${T('أرسل الصوت','Envoyer l\'audio')}</span></button><button data-l="${k.id}"><i>${I.lnk}</i><span>${T('أرسل الرابط','Envoyer le lien')}</span></button><button data-v aria-label="${T('سرعة الاستماع','Vitesse de lecture')} ${spd}"><i>${spd}×</i><span>${T('السرعة','Vitesse')}</span></button></div>`}
-function greet(){const d=new Date(),h=d.getHours(),n=h<6||h>=19;return `<section class="gr"><div class="gc"><span>${h<12?I.sun+T('صباح الخير','Bonjour'):I.moon+T('مساء الخير',h<18?'Bon après-midi':'Bonsoir')}</span>${d.getDay()===5?`<span>✦ ${T('جمعة مباركة','Joumou\'a Moubarak')}</span>`:''}</div><h1>${T('السلام عليكم ورحمة الله','As-salamou alaykoum')}</h1><p>${(F?['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'])[d.getDay()]} <span class="n">${[d.getDate(),d.getMonth()+1,d.getFullYear()].map(x=>String(x).padStart(2,'0')).join('/')}</span></p><span class="orb${n?'':' d'}" aria-hidden="true">${n?MOON:SUN}</span><time class="clk" id="clk"></time></section>`}
+function greet(){const d=new Date(),h=d.getHours(),n=h<6||h>=19;return `<section class="gr"><div class="gc"><span>${n?I.moon:I.sun}${h>=4&&h<12?T('صباح الخير','Bonjour'):T('مساء الخير',h>=12&&h<18?'Bon après-midi':'Bonsoir')}</span>${d.getDay()===5?`<span>✦ ${T('جمعة مباركة','Joumou\'a Moubarak')}</span>`:''}</div><h1>${T('السلام عليكم ورحمة الله','As-salamou alaykoum')}</h1><p>${(F?['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'])[d.getDay()]} <span class="n">${[d.getDate(),d.getMonth()+1,d.getFullYear()].map(x=>String(x).padStart(2,'0')).join('/')}</span></p><span class="orb${n?'':' d'}" aria-hidden="true">${n?MOON:SUN}</span><time class="clk" id="clk"></time></section>`}
 function clk(){const c=$('clk');if(c)c.textContent=new Date().toTimeString().slice(0,8)}setInterval(clk,1000);
 /* new: the latest khutba, and every later one since this phone's first visit, until it has been listened to */
 let heard=ls.g('mb_heard',{}),base=ls.g('mb_base',null);if(base==null&&K[0]){base=K[0].date||'';ls.s('mb_base',base)}
@@ -198,8 +197,8 @@ async function blobOf(k,pr){let c=null;try{c=await caches.open('minbar-audio');c
   const r=await fetch(k.audio);if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0;if(!r.body||!n)return[await r.blob(),c];const rd=r.body.getReader(),ch=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);g+=value.length;pr(Math.min(99,Math.round(g/n*100)))}return[new Blob(ch,{type:'audio/mpeg'}),c]}
 const lab=(k,a,x)=>{const b=document.querySelector(`[data-${a}="${k.id}"] span`);if(b)b.textContent=x};
 let busy={};
-async function save(k){if(busy.s)return;if(saved[k.id]===1){try{await(await caches.open('minbar-audio')).delete(abs(k))}catch(e){}delete saved[k.id];render();say(T('حُذفت من الهاتف.','Supprimé du téléphone.'));return}
-  busy.s=1;try{const[b,c]=await blobOf(k,p=>lab(k,'s',p+'%'));if(!c)throw 0;await c.put(abs(k),new Response(b,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(b.size)}}));saved[k.id]=1;say(T('حُفظت. اسمعها متى شئت بلا إنترنت ✓','Enregistré : écoutez-le sans connexion ✓'))}catch(e){say(T('تعذّر الحفظ. تأكد من الإنترنت ثم حاول.','Échec : vérifiez la connexion.'))}busy.s=0;render()}
+async function save(k){if(busy.s)return;if(saved[k.id]===1){try{const c=await caches.open('minbar-audio');await c.delete(abs(k));await c.delete(new URL(k.art,location.href).href)}catch(e){}delete saved[k.id];render();say(T('حُذفت من الهاتف.','Supprimé du téléphone.'));return}
+  busy.s=1;try{const[b,c]=await blobOf(k,p=>lab(k,'s',p+'%'));if(!c)throw 0;await c.put(abs(k),new Response(b,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(b.size)}}));try{await c.add(new URL(k.art,location.href).href)}catch(e){}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}saved[k.id]=1;say(T('حُفظت. اسمعها متى شئت بلا إنترنت ✓','Enregistré : écoutez-le sans connexion ✓'))}catch(e){say(T('تعذّر الحفظ. تأكد من الإنترنت ثم حاول.','Échec : vérifiez la connexion.'))}busy.s=0;render()}
 let ready={};
 async function send(k){if(busy.f)return;const fn=`khutba-${k.num||k.id}.mp3`;let b=ready[k.id];
   if(!b){busy.f=1;try{b=(await blobOf(k,p=>lab(k,'f',p+'%')))[0];ready[k.id]=b}catch(e){busy.f=0;render();say(T('تعذّر تجهيز الصوت. تأكد من الإنترنت.','Échec : vérifiez la connexion.'));return}busy.f=0;lab(k,'f',T('أرسل الصوت','Envoyer l\'audio'))}
@@ -215,8 +214,10 @@ function chrome(){const h=document.documentElement;h.lang=F?'fr':'ar';h.dir=F?'l
 /* the phone's back button: from a theme to the themes, from a page to the home page */
 const st=()=>({tab,by,cat});
 function go2(x){const was=tab;Object.assign(x,{});if('tab'in x){tab=x.tab;cat=''}if('cat'in x)cat=x.cat;if('q'in x)q=x.q;try{if('cat'in x||was==='home'&&tab!=='home')history.pushState(st(),'');else history.replaceState(st(),'')}catch(e){}render();scrollTo(0,0)}
+/* a ring shows the chosen button only to those who move with a keyboard */
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kb')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'));
 const goTab=t=>{q='';go2({tab:t})};
-addEventListener('popstate',e=>{const s=e.state||{tab:'home',by:'all',cat:''};tab=s.tab;by=s.by;cat=s.cat;q='';render();scrollTo(0,0)});
+addEventListener('popstate',e=>{const hk=!e.state&&K.find(k=>k.id===location.hash.slice(1));if(hk&&hk!==view){view=hk;if(cur&&cur!==hk&&au.paused)cur=null}const s=e.state||{tab:'home',by:'all',cat:''};tab=s.tab;by=s.by;cat=s.cat;q='';render();scrollTo(0,0)});
 $('lang').onclick=()=>{F=!F;ls.s('mb_lang',F?'fr':'ar');chrome();if(cur)media(cur)};$('hq').onclick=()=>{goTab('list');$('q').focus()};
 $('mP').onclick=()=>toggle();$('mU').onclick=()=>{view=cur;goTab('home')};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=K.find(x=>x.id===(d.p||d.s||d.f||d.l));
