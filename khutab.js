@@ -106,8 +106,8 @@ window.KHUTAB=[
  {id:"tawhid1",num:"",date:"",ar:"لا ند لله",fr:"Allah n'a pas d'égal",wo:"Yàlla du moroom",audio:"audio/tawhid1.mp3",art:"img/tawhid1.jpg",sec:643,cat:"iman"},
  {id:"ilm",num:"",date:"",ar:"حان وقت طلب العلم",fr:"Il est temps de chercher le savoir",wo:"Wuti xam-xam jot na",audio:"audio/ilm.mp3",art:"img/ilm.jpg",sec:533,cat:"iman"},
  {id:"ilmfitna",num:"",date:"",ar:"الدعوة بالحكمة واجتناب الفتنة",fr:"Appeler avec sagesse et éviter la discorde",wo:"Woote ci xam-xam, moytu fitna",audio:"audio/ilmfitna.mp3",art:"img/ilmfitna.jpg",sec:729,cat:"iman"},
- {id:"khiyana",num:"",date:"",ar:"الخيانة لا تنفع أحدا",fr:"La trahison ne profite à personne",wo:"Wor jigul kenn",audio:"audio/khiyana.mp3",art:"img/khiyana.jpg",sec:773,cat:"akhlaq"},
- {id:"tarbiya",num:"",date:"",ar:"أحسنوا تربية أسركم",fr:"Éduquez bien vos familles",wo:"Yar leen njaboot gi",audio:"audio/tarbiya.mp3",art:"img/tarbiya.jpg",sec:697,cat:"usra"},
+ {id:"khiyana",num:"",date:"",ar:"الخيانة لا تأتي بخير",fr:"La trahison n'apporte rien de bon",wo:"Wor jigul kenn",audio:"audio/khiyana.mp3",art:"img/khiyana.jpg",sec:773,cat:"akhlaq"},
+ {id:"tarbiya",num:"",date:"",ar:"أحسنوا تربية الأبناء",fr:"Éduquez bien vos enfants",wo:"Yar leen njaboot gi",audio:"audio/tarbiya.mp3",art:"img/tarbiya.jpg",sec:697,cat:"usra"},
  {id:"rahma",num:"",date:"",ar:"الرحمة",fr:"La miséricorde",wo:"Yërmaande",audio:"audio/rahma.mp3",art:"img/rahma.jpg",sec:631,cat:"akhlaq"},
  {id:"yoonbew",num:"",date:"",ar:"آفة الطغيان",fr:"Le fléau de la démesure",wo:"Yoonu Bew jëmul kër",audio:"audio/yoonbew.mp3",art:"img/yoonbew.jpg",sec:764,cat:"akhlaq"}
 ];
