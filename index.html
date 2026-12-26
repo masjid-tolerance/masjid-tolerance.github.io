@@ -260,7 +260,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list();return}if(e.target.id!=='sk')return;seek=true;const k=view,d=cur===k?D():k.sec,p=e.target.value/1000;e.target.style.setProperty('--p',p*100+'%');$('c0').textContent=mm(p*d)});
 document.addEventListener('change',e=>{if(e.target.id!=='sk')return;const p=e.target.value/1000,k=view;if(cur!==k||!au.src)load(k);const t=p*D();if(au.readyState>0)au.currentTime=t;else resume=t;seek=false;tick()});
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});
-view=K.find(k=>k.id===location.hash.slice(1))||K[0]||null;chrome();scan();
+view=K.find(k=>k.id===location.hash.slice(1))||K[0]||null;
+/* refreshing the page keeps everything in its place: page, theme, search, khutba and scroll. A new opening starts at the latest khutba */
+const byId=i=>i&&K.find(k=>k.id===i)||null;let hereY=null;
+function here(){if(hereY!=null)return;try{sessionStorage.setItem('mb_here',JSON.stringify({tab,by,cat,q,v:cur||view!==K[0]?view&&view.id:null,c:cur&&cur.id,p:past.slice(-20).map(k=>k.id),y:Math.round(scrollY),h:location.hash,t:Date.now()}))}catch(e){}}
+try{const h=JSON.parse(sessionStorage.getItem('mb_here')),nv=performance.getEntriesByType('navigation')[0];
+  if(h&&Date.now()-h.t<216e5&&h.h===location.hash&&(!location.hash||!nv||nv.type!=='navigate')){tab=h.tab;by=h.by;cat=h.cat;q=h.q||'';const c=byId(h.c);if(c)load(c);past.push(...(h.p||[]).map(byId).filter(Boolean));view=byId(h.v)||view;hereY=h.y||0;history.replaceState(tab==='home'?null:st(),'')}}catch(e){}
+try{history.scrollRestoration='manual'}catch(e){}
+const back=()=>{if(hereY!=null)scrollTo(0,hereY)};chrome();back();
+scan().then(()=>{back();requestAnimationFrame(()=>{back();hereY=null;here()})});
+addEventListener('pagehide',here);document.addEventListener('visibilitychange',()=>{if(document.hidden)here()});
+let ht;addEventListener('scroll',()=>{clearTimeout(ht);ht=setTimeout(here,250)},{passive:true});document.addEventListener('click',()=>setTimeout(here,60));document.addEventListener('input',()=>setTimeout(here,60));
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(r=>{const u=()=>r.update().catch(()=>{});u();document.addEventListener('visibilitychange',()=>{if(!document.hidden)u()})}).catch(()=>{});
 window.__M={au,K,get cur(){return cur},get saved(){return saved}};
 })();
