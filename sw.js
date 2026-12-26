@@ -1,5 +1,5 @@
 // مسجد التسامح: يفتح التطبيق بلا إنترنت، ويقدّم الخطب المحفوظة من الهاتف
-const V='minbar-20261226021355',AUD='minbar-audio';
+const V='minbar-20261226021612',AUD='minbar-audio';
 const FILES=['./','index.html','khutab.js','manifest.json','fonts/khalid.woff2','fonts/naskh.woff2','fonts/poppins400.woff2','fonts/poppins600.woff2','fonts/poppins700.woff2','img/mark.png','img/name.png','img/logo-color.png','img/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('minbar-')&&x!==V&&x!==AUD).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
