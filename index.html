@@ -254,7 +254,7 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;lis
 document.addEventListener('change',e=>{if(e.target.id!=='sk')return;const p=e.target.value/1000,k=view;if(cur!==k||!au.src)load(k);const t=p*D();if(au.readyState>0)au.currentTime=t;else resume=t;seek=false;tick()});
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});
 view=K.find(k=>k.id===location.hash.slice(1))||K[0]||null;chrome();scan();
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(r=>{const u=()=>r.update().catch(()=>{});u();document.addEventListener('visibilitychange',()=>{if(!document.hidden)u()})}).catch(()=>{});
 window.__M={au,K,get cur(){return cur},get saved(){return saved}};
 })();
 </script>
