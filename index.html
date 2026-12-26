@@ -237,9 +237,9 @@ let mt;function say(x){$('ms').textContent=x;$('ms').hidden=false;clearTimeout(m
 /* ---- anonymous count (GoatCounter): visits and listens, no name, no number, no cookie. Without a connection the count waits in the phone ---- */
 const GC='https://masjid-tolerance.goatcounter.com/count',LIVE=location.hostname==='masjid-tolerance.github.io';const once={};
 function beat(x){const u=GC+'?'+Object.entries(x).filter(v=>v[1]!==''&&v[1]!=null&&v[1]!==false).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')+'&rnd='+Math.random().toString(36).slice(2,7);try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(e){}new Image().src=u}
-function cnt(p,t,ev){try{if(!LIVE&&!window.__gc||once[p])return;once[p]=1;const x={p,t,e:!!ev,r:ev?'':document.referrer,s:screen.width,b:navigator.webdriver&&!window.__gc?153:''};if(navigator.onLine===false){const w=ls.g('mb_wait',[]);w.push(x);ls.s('mb_wait',w.slice(-60))}else beat(x)}catch(e){}}
+function cnt(p,t,ev,all){try{if(!LIVE&&!window.__gc||!all&&once[p])return;once[p]=1;const x={p,t,e:!!ev,ns:!!all,r:ev?'':document.referrer,s:screen.width,b:navigator.webdriver&&!window.__gc?153:''};if(navigator.onLine===false){const w=ls.g('mb_wait',[]);w.push(x);ls.s('mb_wait',w.slice(-60))}else beat(x)}catch(e){}}
 function flush(){if(navigator.onLine===false)return;const w=ls.g('mb_wait',[]);if(!w.length)return;ls.s('mb_wait',[]);w.forEach((x,i)=>setTimeout(()=>beat(x),400*i))}
-const ck=(a,l,k)=>cnt(a+'-'+k.id,l+' : '+k.fr,1);
+const ck=(a,l,k)=>{if(once[a+'-'+k.id])return;cnt(a+'-'+k.id,l+' : '+k.fr,1);cnt('total-'+a,'Total : '+l,1,1);if(a==='ecoute')cnt('auditeurs','Auditeurs',1)};
 function visit(){cnt('/','Visite de l\'application');if(alone())cnt('application-installee','Ouvert depuis l\'application installée',1);flush()}
 addEventListener('online',flush);let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>288e5){for(const p in once)delete once[p];visit()}});
 /* ---- keep in the phone, send ---- */
