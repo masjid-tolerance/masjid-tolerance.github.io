@@ -116,7 +116,6 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .wa{flex:1;display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.row .wa i{background:var(--okSoft);color:var(--ok)}.call{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal)}.call svg{width:21px;height:21px}
 @media(prefers-color-scheme:dark){.i1 b{color:var(--ink)}}@media(max-width:350px){.i1{flex-wrap:wrap}.ig{order:9;width:100%}}
 .row .mp{display:inline-block;margin-top:7px;font-style:normal;font-size:13px;line-height:1.3;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:99px;padding:6px 14px}
-#wd{position:fixed;inset-inline:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:23;max-width:460px;margin:0 auto;background:var(--surface);border:1.5px solid var(--gold);border-radius:20px;box-shadow:0 12px 36px rgba(0,30,40,.35);padding:14px 16px}#wd[hidden]{display:none}#wd .ix{position:absolute;top:6px;inset-inline-end:12px}#wd b{display:block;color:var(--teal);font-size:15.5px;padding-inline-end:34px}#wd pre{margin:10px 0 12px;padding:10px 12px;background:var(--tealSoft);border-radius:12px;font:14px/1.5 Poppins,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}#wd .ig{display:block;width:100%;height:46px;font-size:15px}#wd small{display:block;text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -124,7 +123,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 <main class="w" id="main"></main>
 <div class="mini" id="mini" hidden><button class="mp" id="mP"></button><button class="t" id="mU"><span id="mT"></span><small id="mC"></small></button><u id="mI"></u></div>
 <nav class="nav" id="nav"><div></div></nav>
-<div id="ms" role="status" hidden></div><section id="wd" hidden></section>
+<div id="ms" role="status" hidden></div>
 <script src="khutab.js"></script>
 <script>
 (()=>{
@@ -174,7 +173,6 @@ function goPrev(){let p=null;while(past.length&&!p){p=past.pop();if(p===cur)p=nu
 /* after three in a row with nobody touching the phone, it stops: the listener may be asleep, and data costs money */
 function ended(){if(!auto)return;if(run>=2){const n=next(cur);run=0;if(!n)return;load(n);render();say(T('توقف التشغيل بعد ثلاث خطب. اضغط زر الاستماع لتكمل.','Arrêt après trois sermons. Touchez lecture pour continuer.'));return}goNext()}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{run=0}));
-addEventListener('pointerdown',e=>{if(!$('wd').hidden&&!e.target.closest('#wd'))$('wd').hidden=true},true);
 function keep(){if(!cur||resume)return;pos[cur.id]=au.ended?0:Math.floor(au.currentTime);ls.s('mb_pos',pos)}
 function jump(s){if(!cur||!au.src){load(shown());}const t=Math.max(0,Math.min(D()-1,at(cur)+s));if(au.readyState>0)au.currentTime=t;else resume=t;tick()}
 function media(k){if(!('mediaSession'in navigator))return;try{const m=navigator.mediaSession;m.metadata=new MediaMetadata({title:name(k),artist:T('الإمام مرتضى انجاي','Imam Mourtada Ndiaye'),album:T('مسجد التسامح','Mosquée La Tolérance'),artwork:[{src:new URL(k.art,location.href).href,sizes:'600x600',type:'image/jpeg'}]});
@@ -250,19 +248,15 @@ async function save(k){if(saved[k.id]===1)return say(T('محمّلة في هات
     dq.shift();delete dl[x.id];mark(x);if(tab==='saved')list();
     if(good)say(T('حُمّلت. اسمعها متى شئت بلا إنترنت ✓','Téléchargé : écoutez-le sans connexion ✓'));else{while(dq.length){const y=dq.shift();delete dl[y.id];mark(y)}say(T('تعذّر التحميل. تأكد من الإنترنت ثم حاول.','Échec : vérifiez la connexion.'))}}}
 async function drop(k){try{const c=await caches.open('minbar-audio');await c.delete(abs(k));await c.delete(new URL(k.art,location.href).href)}catch(e){}delete saved[k.id];render();say(T('حُذفت من الهاتف.','Supprimé du téléphone.'))}
-/* the text that goes with the audio, in the imam's own form. Phones often lose the audio when a text travels in the same parcel, so the audio goes first; the text is copied and offered right after */
-const words=k=>{const p=k.date?k.date.split('-'):0,m=p&&MF[p[1]-1];return `${k.eid?'SERMON DE L\'AÏD':'SERMON DU VENDREDI'}${p?`: Le ${p[2]}/${m[0].toUpperCase()+m.slice(1)}/${p[0]}`:''}\n\nADRESSE: Mosquée "La Tolérance" de Mbour\nIMAM: Mourtada Ndiaye\nSUJET: «${k.fr}${/[?!)]$/.test(k.fr)?'':'!'}»`};
-const both=/[?&]essai/.test(location.search);
+/* the text that goes with the audio, in the imam's own form. Phones often lose the audio when a text travels in the same parcel, so the audio goes alone and the text is copied, ready to be pasted in the chat */
+const words=k=>{const p=k.date?k.date.split('-'):0,m=p&&MF[p[1]-1];return `${k.eid?'SERMON DE L\'AÏD':'SERMON DU VENDREDI'}${p?`: Le ${p[2]}/${m[0].toUpperCase()+m.slice(1)}/${p[0]}`:''}\n\nADRESSE: Mosquée "La Tolérance" de Mbour\nIMAM: Mourtada Ndiaye\nSUJET: «${k.fr}${/[?!)]$/.test(k.fr)?'':'!'}»\n\nÉcouter : https://masjid-tolerance.github.io/#${k.id}`};
 async function copy(k){try{await navigator.clipboard.writeText(words(k));return true}catch(e){return false}}
-function after(k,ok){const w=$('wd');w.innerHTML=`<button class="ix" data-w="x" aria-label="${T('إغلاق','Fermer')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>${T('أرسل النص مع الصوت','Envoyer aussi le texte')}</b><pre dir="ltr" lang="fr">${esc(words(k))}</pre><button class="ig" data-w="${k.id}">${T('أرسل النص','Envoyer le texte')}</button>${ok?`<small>${T('أو ألصقه في المحادثة، فهو منسوخ.','Ou collez-le dans la discussion : il est déjà copié.')}</small>`:''}`;w.hidden=false}
-async function sendWords(k){$('wd').hidden=true;const x=words(k);if(navigator.share){try{await navigator.share({text:x});return}catch(e){if(e&&e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(x),'_blank','noopener')}
 let ready={};
-async function send(k){if(busy.f)return;const fn=`khutba-${k.num||k.id}.mp3`;let b=ready[k.id];$('wd').hidden=true;
+async function send(k){if(busy.f)return;const fn=`khutba-${k.num||k.id}.mp3`;let b=ready[k.id];
   if(!b){busy.f=1;try{b=(await blobOf(k,p=>lab(k,'f',p+'%')))[0];ready[k.id]=b}catch(e){busy.f=0;render();say(T('تعذّر تجهيز الصوت. تأكد من الإنترنت.','Échec : vérifiez la connexion.'));return}busy.f=0;lab(k,'f',T('أرسل الصوت','Envoyer l\'audio'))}
   let f=null;try{f=new File([b],fn,{type:'audio/mpeg'})}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){if(both){try{await navigator.share({files:[f],text:words(k)})}catch(e){if(e&&e.name==='NotAllowedError')lab(k,'f',T('جاهزة: اضغط للإرسال','Prêt : touchez pour envoyer'))}return}
-    const cp=copy(k);try{await navigator.share({files:[f],title:k.fr});after(k,await cp)}catch(e){if(e&&e.name==='NotAllowedError')lab(k,'f',T('جاهزة: اضغط للإرسال','Prêt : touchez pour envoyer'))}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(T('نُزّل الملف. أرسله من واتساب.','Fichier téléchargé : envoyez-le par WhatsApp.'));after(k,await copy(k))}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){copy(k);try{await navigator.share({files:[f],title:k.fr})}catch(e){if(e&&e.name==='NotAllowedError')lab(k,'f',T('جاهزة: اضغط للإرسال','Prêt : touchez pour envoyer'))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(T('نُزّل الملف. أرسله من واتساب.','Fichier téléchargé : envoyez-le par WhatsApp.'));copy(k)}
 async function link(k){const u=location.href.split('#')[0]+'#'+k.id,/* what is sent is always in French and Wolof, whatever the language of the page */x=`🎙️ ${k.eid?'Sermon de l\'Aïd':'Sermon du vendredi'}, Mosquée La Tolérance\n${k.fr}${k.wo&&k.wo!==k.fr?'\n'+k.wo:''}\n\nÉcoutez-le ici. Dégluleen ko fii :`;if(navigator.share){try{await navigator.share({title:k.fr,text:x,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(x+'\n'+u),'_blank','noopener')}
 async function scan(){try{const c=await caches.open('minbar-audio');for(const k of K)if(await c.match(abs(k)))saved[k.id]=1;render()}catch(e){}}
 /* ---- frame ---- */
@@ -279,7 +273,7 @@ addEventListener('popstate',e=>{const hk=!e.state&&K.find(k=>k.id===location.has
 $('lang').onclick=()=>{F=!F;ls.s('mb_lang',F?'fr':'ar');chrome();if(cur)media(cur)};$('hq').onclick=()=>{goTab('list');$('q').focus()};
 $('mP').onclick=()=>toggle();$('mU').onclick=()=>{view=cur;goTab('home')};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('n'in d){auto=!auto;ls.s('mb_auto',auto);b.setAttribute('aria-checked',auto);say(auto?T('ستبدأ الخطبة التالية وحدها.','Le sermon suivant démarrera tout seul.'):T('ستتوقف بعد هذه الخطبة.','La lecture s\'arrêtera après ce sermon.'));return}const k=K.find(x=>x.id===(d.p||d.s||d.f||d.l||d.x));
-  if(d.t)goTab(d.t);else if('c'in d){d.c?go2({cat:d.c}):history.state&&history.state.cat?history.back():(cat='',render())}else if(d.b){by=d.b;cat='';try{history.replaceState(st(),'')}catch(e){}render()}else if(d.p&&k){view=k;toggle(k)}else if(d.j)jump(+d.j);else if(d.w){if(d.w==='x')$('wd').hidden=true;else{const k=K.find(x=>x.id===d.w);if(k)sendWords(k)}}else if(d.t2)d.t2==='n'?goNext(true):goPrev();
+  if(d.t)goTab(d.t);else if('c'in d){d.c?go2({cat:d.c}):history.state&&history.state.cat?history.back():(cat='',render())}else if(d.b){by=d.b;cat='';try{history.replaceState(st(),'')}catch(e){}render()}else if(d.p&&k){view=k;toggle(k)}else if(d.j)jump(+d.j);else if(d.t2)d.t2==='n'?goNext(true):goPrev();
   else if('v'in d){const V=[1,1.25,1.5,2];spd=V[(V.indexOf(spd)+1)%4];au.playbackRate=spd;ls.s('mb_spd',spd);b.querySelector('i').textContent=spd+'×';b.setAttribute('aria-label',T('سرعة الاستماع','Vitesse de lecture')+' '+spd)}
   else if(d.s)save(k);else if(d.x)drop(k);else if(d.f)send(k);else if(d.l)link(k);
   else if(b.id==='inst'||b.id==='insgo')install();else if(b.id==='insx'){how=false;ls.s('mb_insx',Date.now());render()}});
