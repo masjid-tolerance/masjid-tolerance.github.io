@@ -86,7 +86,7 @@ window.KHUTAB=[
  {id:"qatl",num:"",date:"2024-08-30",ar:"كثر القتل وتجاوز الحد",fr:"Trop de meurtres",wo:"Ray gi bari na ba ëpp",audio:"audio/qatl.mp3",art:"img/qatl.jpg",sec:520,cat:"asr",hold:1},
  {id:"kibar",num:"",date:"2024-08-16",ar:"مكانة الكبار في البلاد",fr:"Le rôle des anciens dans le pays",wo:"Taxawaayu mag ñi ci réew mi",audio:"audio/kibar.mp3",art:"img/kibar.jpg",sec:498,cat:"usra"},
  {id:"matar",num:"",date:"2024-07-12",ar:"المطر يصلح ويفسد",fr:"La pluie répare et abîme",wo:"Taw day defar, di yàq",audio:"audio/matar.mp3",art:"img/matar.jpg",sec:480,cat:"asr",hold:1},
- {id:"tadkhin",num:"",date:"2024-05-10",ar:"خطر التدخين والخمر",fr:"Fumer et boire : un danger",wo:"Tux ak naan lu dangereux la",audio:"audio/tadkhin.mp3",art:"img/tadkhin.jpg",sec:425,cat:"asr"},
+ {id:"tadkhin",num:"",date:"2024-05-10",ar:"المخدرات والمسكرات",fr:"Drogues et boissons enivrantes",wo:"Tux ak naan lu dangereux la",audio:"audio/tadkhin.mp3",art:"img/tadkhin.jpg",sec:425,cat:"asr"},
  {id:"tawba",num:"",date:"",ar:"تب قبل فوات الأوان",fr:"Repens-toi avant qu'il ne soit trop tard",wo:"Tuubal balaa wees",audio:"audio/tawba.mp3",art:"img/tawba.jpg",sec:668,cat:"iman"},
  {id:"shukr",num:"",date:"",ar:"شكر الله واجب",fr:"Remercier Allah est un devoir",wo:"Sant Yàlla lu war la",audio:"audio/shukr.mp3",art:"img/shukr.jpg",sec:733,cat:"iman"},
  {id:"shukrsabr",num:"",date:"2025-06-07",ar:"عيد الأضحى: شكر النعم والصبر على البلاء",fr:"Tabaski : gratitude et patience",wo:"Sant ci xéewal yi, muñ nattu yi",audio:"audio/shukrsabr.mp3",art:"img/shukrsabr.jpg",sec:791,cat:"season",eid:1,hold:1},
